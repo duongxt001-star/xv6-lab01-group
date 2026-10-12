@@ -7,7 +7,7 @@ int main() {
     // Tạo pipe 
     pipe(ping); 
     pipe(pong);
-    // Mảng lưu 2 file descriptors 
+ 
     // Tạo tiến trình con 
     if (fork() == 0) { 
         // Tiến trình con 
@@ -35,9 +35,7 @@ int main() {
         close(ping[1]);
         close(pong[0]);
         wait(0);
-
-        exit(0);
     }
-
+    
     exit(1); 
 } 
