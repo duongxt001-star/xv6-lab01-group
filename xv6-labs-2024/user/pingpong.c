@@ -37,5 +37,5 @@ int main() {
         wait(0);
     }
     
-    exit(1); 
+    exit(0); 
 } 
