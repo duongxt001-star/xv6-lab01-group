@@ -194,9 +194,12 @@ UPROGS=\
 	$U/_grind\
 	$U/_wc\
 	$U/_zombie\
-
-
-
+	$U/_pingpong\
+	$U/_prime\
+	$U/_du\
+	$U/_diff\
+	$U/_tree\
+	$U/_cp\
 
 ifeq ($(LAB),syscall)
 UPROGS += \
