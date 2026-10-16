@@ -200,6 +200,7 @@ UPROGS=\
 	$U/_diff\
 	$U/_tree\
 	$U/_cp\
+	$U/_sleep\
 
 ifeq ($(LAB),syscall)
 UPROGS += \
