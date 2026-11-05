@@ -5,6 +5,7 @@
 #include "spinlock.h"
 #include "proc.h"
 #include "defs.h"
+#include "ptree.h"
 
 struct cpu cpus[NCPU];
 
@@ -692,4 +693,38 @@ procdump(void)
     printf("%d %s %s", p->pid, state, p->name);
     printf("\n");
   }
+}
+
+
+int
+proc_ptree(uint64 buf, int max)
+{
+  struct proc *p;
+  struct ptreeinfo info;
+  int n = 0;
+
+  for(p = proc; p < &proc[NPROC] && n < max; p++){
+    // thứ tự khoá: wait_lock trước p->lock (giống exit/wait)
+    acquire(&wait_lock);
+    acquire(&p->lock);
+    if(p->state == UNUSED){
+      release(&p->lock);
+      release(&wait_lock);
+      continue;
+    }
+    info.pid = p->pid;
+    info.ppid = p->parent ? p->parent->pid : 0;
+    info.state = p->state;
+    info.memsize = p->sz;
+    safestrcpy(info.name, p->name, sizeof(info.name));
+    release(&p->lock);
+    release(&wait_lock);
+
+    // copyout khi không giữ spinlock nào
+    if(copyout(myproc()->pagetable, buf + n * sizeof(info),
+               (char *)&info, sizeof(info)) < 0)
+      return -1;
+    n++;
+  }
+  return n;
 }

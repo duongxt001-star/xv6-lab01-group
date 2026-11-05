@@ -196,7 +196,7 @@ UPROGS=\
 	$U/_zombie\
 	$U/_tree\
 	$U/_cp\
-
+	$U/_pstree\
 
 
 ifeq ($(LAB),syscall)
