@@ -6,6 +6,7 @@
 #include "spinlock.h"
 #include "proc.h"
 #include "sysinfo.h"
+#include "ptree.h"
 
 uint64
 sys_exit(void)
@@ -116,4 +117,18 @@ sys_sysinfo(void)
     return -1;
 
   return 0;
+}
+uint64
+sys_ptree(void)
+{
+  uint64 buf;
+  int max;
+
+  argaddr(0, &buf);
+  argint(1, &max);
+
+  if(max <= 0 || buf == 0)
+    return -1;
+
+  return proc_ptree(buf, max);
 }
