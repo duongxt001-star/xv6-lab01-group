@@ -202,6 +202,7 @@ UPROGS=\
 	$U/_cp\
 	$U/_sleep\
 	$U/_trace\
+	$U/_sysinfotest\
 
 ifeq ($(LAB),syscall)
 UPROGS += \

@@ -6,6 +6,6 @@
 
 | Thành viên |MSSV| Công việc được phân công | Độ hoàn thành |
 |---|---|---|---|
-| Đương |24120176| Cài đặt, thực hiện và kiểm thử chương trình`sleep`, `pingpong`, `primes`; tổng hợp báo cáo, tích hợp mã nguồn| Hoàn thành 100% |
-| Long |24120086|Cài đặt và kiểm thử các chương trình `du`, `diff` | Hoàn thành 100% |
-| Việt |24120155| Cài đặt và kiểm thử các chương trình `cp`, `tree`| Hoàn thành 100% |
+| Đương |24120176| Cài đặt, thực hiện và kiểm thử system `trace`; tổng hợp báo cáo, tích hợp mã nguồn| Hoàn thành 100% |
+| Long |24120086| Cài đặt, thực hiện và kiểm thử system `systeminfo` | Hoàn thành 100% |
+| Việt |24120155| Cài đặt, thực hiện và kiểm thử system `ptree `| Hoàn thành 100% |
