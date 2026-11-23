@@ -204,6 +204,7 @@ UPROGS=\
 	$U/_trace\
 	$U/_sysinfotest\
   	$U/_pstree\
+	$U/_ugetpid\
 
 ifeq ($(LAB),syscall)
 UPROGS += \
