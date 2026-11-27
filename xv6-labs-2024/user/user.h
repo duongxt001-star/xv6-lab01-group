@@ -27,7 +27,7 @@ int uptime(void);
 int trace(int);
 int sysinfo(struct sysinfo *);
 int ptree(struct ptreeinfo*, int);
-int ugetpid(void);
+
 
 // ulib.c
 int stat(const char*, struct stat*);
@@ -43,6 +43,7 @@ void* memset(void*, int, uint);
 int atoi(const char*);
 int memcmp(const void *, const void *, uint);
 void *memcpy(void *, const void *, uint);
+int ugetpid(void);
 
 // umalloc.c
 void* malloc(uint);
