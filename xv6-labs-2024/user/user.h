@@ -44,6 +44,7 @@ int atoi(const char*);
 int memcmp(const void *, const void *, uint);
 void *memcpy(void *, const void *, uint);
 int ugetpid(void);
+int pgaccess(void *base, int len, void *mask);
 
 // umalloc.c
 void* malloc(uint);
