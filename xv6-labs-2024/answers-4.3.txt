@@ -1,0 +1,6 @@
+Câu 2. Giải thích chi tiết các trang lá trong đầu ra của vmprint():
+
+• Với mỗi trang lá trong đầu ra, bạn cần giải thích những gì nó chứa về mặt logic
+và các bit quyền của nó. Bạn có thể tham khảo Hình 3.4 trong sách xv6, mặc dù
+lưu ý rằng hình ảnh này có thể có một số sự khác biệt so với các trang được
+kiểm tra trong tiến trình init ở đây.

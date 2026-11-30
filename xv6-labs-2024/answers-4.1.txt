@@ -1,0 +1,10 @@
+Câu 1. Những lệnh gọi hệ thống nào khác trong xv6 có thể được tăng tốc bằng cách sử dụng trang chia sẻ này? Hãy giải thích.
+
+Trang chia sẻ phù hợp với các system call chỉ đọc một thông tin mà kernel có thể ghi sẵn và cập nhật khi thông tin đó thay đổi.
+
+- **`uptime()`:** Trả về số tick từ lúc khởi động. Kernel có thể công bố giá trị này trên một trang chỉ đọc (nên dùng chung cho mọi tiến trình) và cập nhật ở mỗi ngắt timer.
+- **`sbrk(0)`:** Chỉ trả về kích thước bộ nhớ hiện tại của tiến trình. Kernel có thể lưu `p->sz` vào trang `usyscall` và cập nhật mỗi khi kích thước thay đổi, kể cả khi `exec()`. Lời gọi `sbrk(n)` với `n` khác 0 vẫn phải vào kernel.
+
+Các system call làm thay đổi trạng thái hệ thống hoặc thực hiện I/O, như `fork()`, `write()`, `open()`, `kill()`, không thể thay bằng việc đọc trang chia sẻ vì cần kernel xử lý. Hai đề xuất trên chưa được cài đặt trong bài.
+
+
