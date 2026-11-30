@@ -6,6 +6,6 @@
 
 | Thành viên |MSSV| Công việc được phân công | Độ hoàn thành |
 |---|---|---|---|
-| Đương |24120176| Cài đặt, thực hiện và kiểm thử chương trình`sleep`, `pingpong`, `primes`; tổng hợp báo cáo, tích hợp mã nguồn| Hoàn thành 100% |
-| Long |24120086|Cài đặt và kiểm thử các chương trình `du`, `diff` | Hoàn thành 100% |
-| Việt |24120155| Cài đặt và kiểm thử các chương trình `cp`, `tree`| Hoàn thành 100% |
+| Huỳnh Văn Đương |24120176| Cài đặt `ugetpid()` để tăng tốc `getpid()`, tổng hợp báo cáo| Hoàn thành 100% |
+| Nguyễn Phan Long |24120086| Cài đặt hàm `vmprint()` để in bảng trang, viết báo cáo phần làm | Hoàn thành 100% |
+| Trần Nam Việt |24120155|Cài đặt `pgaccess()` để phát hiện trang nào đã được truy cập, viết báo cáo phần làm| Hoàn thành 100% |

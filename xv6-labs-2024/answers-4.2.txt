@@ -1,0 +1,106 @@
+Câu 2. Giải thích chi tiết các trang lá trong đầu ra của vmprint():
+Với mỗi trang lá trong đầu ra, bạn cần giải thích những gì nó chứa về mặt logic
+và các bit quyền của nó. Bạn có thể tham khảo Hình 3.4 trong sách xv6, mặc dù
+lưu ý rằng hình ảnh này có thể có một số sự khác biệt so với các trang được
+kiểm tra trong tiến trình init ở đây.
+
+--------------------------------
+
+Trong kiến trúc RISC-V Sv39, trang lá là mục PTE thực hiện ánh xạ trực tiếp đến một trang vật lý. Khác với PTE trung gian, PTE lá không trỏ đến một bảng trang cấp thấp hơn mà xác định một vùng bộ nhớ cụ thể cùng các quyền truy cập tương ứng.
+
+Để giải thích các trang lá trong đầu ra của `vmprint()`, cần phân tích các bit quyền được lưu trong giá trị PTE.
+
+#### 1. Ý nghĩa các bit quyền
+
+Các bit quan trọng trong PTE của RISC-V gồm:
+
+| Bit | Tên | Ý nghĩa |
+|---|---|---|
+| V | Valid | Mục PTE hợp lệ. |
+| R | Read | Cho phép đọc dữ liệu. |
+| W | Write | Cho phép ghi dữ liệu. |
+| X | Execute | Cho phép thực thi lệnh. |
+| U | User | Cho phép truy cập từ chế độ người dùng (User mode). |
+
+Một số tổ hợp quyền thường gặp:
+
+| Giá trị bit | Quyền truy cập | Ý nghĩa |
+|---|---|---|
+| `0x1b` | V, R, X, U | Trang chứa mã lệnh của chương trình người dùng. |
+| `0x17` | V, R, W, U | Trang dữ liệu có thể đọc và ghi từ User mode. |
+| `0x07` | V, R, W | Trang có thể đọc và ghi nhưng không cho phép User mode truy cập. |
+| `0x0b` | V, R, X | Trang có thể đọc và thực thi nhưng không cho phép User mode truy cập. |
+
+#### 2. Giải thích các trang lá thuộc vùng địa chỉ người dùng
+
+Trong kết quả `vmprint()`, các trang lá tại index từ 0 đến 4 nằm trong vùng địa chỉ thấp của bảng trang tiến trình `init`.
+
+- **Trang index 0 – Trang chứa mã lệnh (Text segment):**
+
+  PTE có giá trị `0x21fd2c1b`, địa chỉ vật lý tương ứng là `0x87f4b000`. Các bit quyền là V, R, X và U.
+
+  Đây là trang chứa mã lệnh của chương trình. Hệ thống cho phép tiến trình người dùng đọc và thực thi các lệnh trên trang này, nhưng không cho phép ghi. Việc không cấp quyền ghi giúp bảo vệ mã chương trình khỏi những thay đổi ngoài ý muốn trong quá trình thực thi.
+
+- **Trang index 1 – Trang dữ liệu (Data segment):**
+
+  PTE có giá trị `0x21fd2017`, địa chỉ vật lý tương ứng là `0x87f48000`. Các bit quyền là V, R, W và U.
+
+  Đây là trang chứa dữ liệu của chương trình. Trang được cấp quyền đọc và ghi để chương trình có thể lưu trữ, truy xuất và thay đổi các biến trong quá trình hoạt động. Trang này không có quyền thực thi.
+
+- **Trang index 2 – Trang bảo vệ ngăn xếp (Guard page):**
+
+  PTE có giá trị `0x21fd1c07`, địa chỉ vật lý tương ứng là `0x87f47000`. Các bit quyền là V, R và W, không có bit U.
+
+  Đây là trang bảo vệ nằm bên dưới vùng ngăn xếp (Stack) của tiến trình. Mặc dù PTE có quyền đọc và ghi, trang không được cấp quyền truy cập từ User mode do thiếu bit U. Vì vậy, nếu chương trình người dùng truy cập vào vùng địa chỉ này, thao tác sẽ gây lỗi truy cập bộ nhớ. Cơ chế này giúp phát hiện trường hợp ngăn xếp phát triển vượt quá giới hạn cho phép.
+
+- **Trang index 3 – Trang ngăn xếp (Stack page):**
+
+  PTE có giá trị `0x21fd1817`, địa chỉ vật lý tương ứng là `0x87f46000`. Các bit quyền là V, R, W và U.
+
+  Đây là trang chứa ngăn xếp của tiến trình. Ngăn xếp được sử dụng để lưu trữ các biến cục bộ, địa chỉ trả về và thông tin phục vụ quá trình gọi hàm. Trang cần có quyền đọc và ghi để chương trình có thể sử dụng ngăn xếp trong quá trình thực thi.
+
+- **Trang index 4 – Trang dữ liệu bổ sung:**
+
+  PTE có giá trị `0x21fd1417`, địa chỉ vật lý tương ứng là `0x87f45000`. Các bit quyền là V, R, W và U.
+
+  Trang này được ánh xạ trong vùng địa chỉ người dùng và có quyền đọc, ghi nhưng không có quyền thực thi. Do đó, về mặt quyền truy cập, đây là một trang dữ liệu có thể được tiến trình người dùng sử dụng để lưu trữ và thay đổi dữ liệu. Chỉ dựa vào các bit quyền của PTE chưa thể xác định chính xác nội dung dữ liệu bên trong trang.
+
+#### 3. Giải thích các trang lá thuộc vùng địa chỉ đặc biệt
+
+Ngoài các trang thuộc vùng địa chỉ người dùng, bảng trang của tiến trình `init` còn chứa hai trang đặc biệt ở vùng địa chỉ cao. Đây là các trang phục vụ cơ chế chuyển đổi giữa User mode và Supervisor mode của xv6.
+
+- **Trang index 510 – Trang Trapframe:**
+
+  PTE có giá trị `0x21fd5807`, địa chỉ vật lý tương ứng là `0x87f56000`. Các bit quyền là V, R và W, không có bit U.
+
+  Đây là trang chứa cấu trúc Trapframe của tiến trình. Trapframe lưu trữ các thanh ghi của tiến trình người dùng khi xảy ra ngắt, ngoại lệ hoặc khi tiến trình chuyển từ User mode sang Supervisor mode.
+
+  Trang này có quyền đọc và ghi để kernel có thể lưu và khôi phục trạng thái thực thi của tiến trình. Bit U không được thiết lập nhằm ngăn chương trình người dùng truy cập trực tiếp vào vùng dữ liệu nội bộ của kernel.
+
+- **Trang index 511 – Trang Trampoline:**
+
+  PTE có giá trị `0x2000180b`, địa chỉ vật lý tương ứng là `0x80006000`. Các bit quyền là V, R và X, không có bit U.
+
+  Đây là trang chứa mã Trampoline, được sử dụng trong quá trình chuyển đổi giữa User mode và Supervisor mode. Mã Trampoline hỗ trợ quá trình chuyển quyền điều khiển, lưu và khôi phục trạng thái thanh ghi khi xử lý system call, ngắt hoặc ngoại lệ.
+
+  Trang này có quyền đọc và thực thi nhưng không có quyền ghi. Bit U không được thiết lập vì đây là mã phục vụ hoạt động của kernel, không phải mã được truy cập trực tiếp từ User mode.
+
+#### 4. Tổng hợp các trang lá
+
+| Index | Nội dung logic | Các bit quyền | Ý nghĩa |
+|---|---|---|---|
+| 0 | Text segment | V, R, X, U | Đọc và thực thi mã lệnh. |
+| 1 | Data segment | V, R, W, U | Đọc và ghi dữ liệu. |
+| 2 | Guard page | V, R, W | Không cho User mode truy cập. |
+| 3 | Stack page | V, R, W, U | Lưu trữ dữ liệu ngăn xếp. |
+| 4 | Trang dữ liệu bổ sung | V, R, W, U | Đọc và ghi dữ liệu. |
+| 510 | Trapframe | V, R, W | Lưu trạng thái thanh ghi của tiến trình. |
+| 511 | Trampoline | V, R, X | Chứa mã phục vụ chuyển đổi đặc quyền. |
+
+#### 5. Nhận xét
+
+Qua việc phân tích các trang lá, có thể thấy bảng trang của tiến trình `init` không chỉ thực hiện ánh xạ địa chỉ ảo sang địa chỉ vật lý mà còn kiểm soát quyền truy cập đối với từng vùng bộ nhớ.
+
+Các trang chứa mã lệnh được cấp quyền đọc và thực thi nhưng không có quyền ghi. Các trang dữ liệu và ngăn xếp được cấp quyền đọc, ghi để phục vụ hoạt động của chương trình. Riêng Guard page, Trapframe và Trampoline không có bit U nhằm ngăn tiến trình người dùng truy cập trực tiếp vào những vùng bộ nhớ cần được bảo vệ.
+
+Như vậy, thông qua giá trị PTE và các bit quyền, có thể xác định vai trò của từng trang trong không gian địa chỉ của tiến trình, đồng thời thấy được cách xv6 sử dụng cơ chế phân quyền của RISC-V để bảo vệ bộ nhớ giữa User mode và Supervisor mode.

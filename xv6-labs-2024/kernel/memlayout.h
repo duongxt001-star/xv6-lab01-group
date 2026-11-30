@@ -57,3 +57,6 @@
 //   TRAPFRAME (p->trapframe, used by the trampoline)
 //   TRAMPOLINE (the same page as in the kernel)
 #define TRAPFRAME (TRAMPOLINE - PGSIZE)
+
+// đặt địa chỉ ảo thấp hơn đúng 1 trang page size để tạo ra một trang syscall cho user-level
+#define USYSCALL (TRAMPOLINE - 2 * PGSIZE)

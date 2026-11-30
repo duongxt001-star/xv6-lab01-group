@@ -1,4 +1,5 @@
 struct stat;
+struct sysinfo;
 struct ptreeinfo;
 
 // system calls
@@ -23,7 +24,10 @@ int getpid(void);
 char* sbrk(int);
 int sleep(int);
 int uptime(void);
+int trace(int);
+int sysinfo(struct sysinfo *);
 int ptree(struct ptreeinfo*, int);
+
 
 // ulib.c
 int stat(const char*, struct stat*);
@@ -39,6 +43,8 @@ void* memset(void*, int, uint);
 int atoi(const char*);
 int memcmp(const void *, const void *, uint);
 void *memcpy(void *, const void *, uint);
+int ugetpid(void);
+int pgaccess(void *base, int len, void *mask);
 
 // umalloc.c
 void* malloc(uint);

@@ -86,6 +86,8 @@ OBJCOPY = $(TOOLPREFIX)objcopy
 OBJDUMP = $(TOOLPREFIX)objdump
 
 CFLAGS = -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2
+CFLAGS += -march=rv64gc
+ASFLAGS = -march=rv64gc -fno-pie
 
 ifdef LAB
 LABUPPER = $(shell echo $(LAB) | tr a-z A-Z)
@@ -201,7 +203,11 @@ UPROGS=\
 	$U/_tree\
 	$U/_cp\
 	$U/_sleep\
-  $U/_pstree\
+	$U/_trace\
+	$U/_sysinfotest\
+  	$U/_pstree\
+	$U/_ugetpid\
+	$U/_pgtbltest\
 
 ifeq ($(LAB),syscall)
 UPROGS += \
